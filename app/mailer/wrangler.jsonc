@@ -1,0 +1,25 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "solvo-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "<your-cloudflare-account-id>",
+
+  // No routes and no workers.dev: reachable only via the service binding
+  // from the Solvo app.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "observability": { "enabled": true },
+  // Restored 2026-12-05 on Workers Paid.
+  "limits": {
+    "cpu_ms": 100
+  },
+
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ]
+}

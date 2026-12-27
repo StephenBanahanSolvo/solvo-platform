@@ -1,0 +1,85 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solvo",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "account_id": "<your-cloudflare-account-id>",
+
+  // Review deploy: static files are served from the solvo-static R2 bucket
+  // (see src/worker.ts). To use Workers Assets again, restore:
+  //   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // solvohome.com is the address. www and solvohome.pt are attached too, and
+  // src/worker.ts sends them on to solvohome.com (REDIRECT_HOSTS below).
+  // The workers.dev address stays on for review.
+  "routes": [
+    { "pattern": "solvohome.com", "custom_domain": true },
+    { "pattern": "www.solvohome.com", "custom_domain": true },
+    { "pattern": "solvohome.pt", "custom_domain": true },
+    { "pattern": "www.solvohome.pt", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "observability": {
+    "enabled": true
+  },
+
+  // 07:00 Lisbon-ish: reminders for tomorrow's visits + orphaned-upload sweep.
+  // Hourly at :17: proposal deadlines (BR-33) and reminders before them.
+  "triggers": {
+    "crons": ["0 6 * * *", "17 * * * *", "*/15 * * * *"]
+  },
+
+  // Guard against a runaway bill / denial-of-wallet. SSR is 10-20ms typical,
+  // but password hashing (PBKDF2, 100k iterations) is deliberately expensive
+  // and dominates login/signup. 1s leaves room for that and still fails
+  // closed on an infinite loop.
+  // Guard against a runaway bill / denial-of-wallet. SSR is 10-20ms typical,
+  // but password hashing (PBKDF2, 100k iterations) is deliberately expensive
+  // and dominates login/signup. 1s leaves room for that and still fails
+  // closed on an infinite loop. (Restored 2026-12-05 on Workers Paid.)
+  "limits": {
+    "cpu_ms": 1000
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solvo-db",
+      "database_id": "<your-d1-database-id>",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "STATIC",
+      "bucket_name": "solvo-static"
+    },
+    {
+      "binding": "MEDIA",
+      "bucket_name": "solvo-media",
+      "jurisdiction": "eu"
+    }
+  ],
+
+  // Email capability lives in the solvo-mailer Worker, not here: the
+  // `cloudflare:email` module cannot survive the OpenNext build. See
+  // mailer/src/index.js for the full reasoning.
+  "services": [
+    {
+      "binding": "MAILER",
+      "service": "solvo-mailer",
+      "entrypoint": "default"
+    }
+  ],
+
+  "vars": {
+    "SITE_URL": "https://solvohome.com",
+    "MAIL_FROM": "bookings@solvohome.com",
+    "MAIL_FROM_NAME": "Solvo",
+    "REDIRECT_HOSTS": "www.solvohome.com,solvohome.pt,www.solvohome.pt"
+  }
+}

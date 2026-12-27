@@ -1,0 +1,2276 @@
+@import "tailwindcss";
+
+/* Solvo brand tokens. Source: assets/brand-guidelines-2026-09-24.pdf.
+   Brass is an accent only — under 10% of any layout, never body text. */
+:root {
+  --ink: #14213d;
+  --cream: #f4e8d3;
+  --cream-wordmark: #f2e3c8;
+  --brass: #b08d57;
+  --stone: #6a6357; /* darkened from #7d766a for WCAG AA small text on cream and surface (audit 9 Dec 2026) */
+  --text: #5a4e3e;
+  --surface: #fffaf2;
+  --border: #e2d5bd;
+  --white: #fff; /* inside fields only, so they read as "type here" */
+
+  /* Severity — always paired with the word label, never colour alone. */
+  --urgent: #9e3b2f;
+  --plan-soon: #b7862b;
+  --monitor: #6e7f9e;
+  --good: #6f8a6a;
+
+  /* Pale tints and deep text for each status (A8, Dec 2026): pills, messages, calendar blocks. */
+  --urgent-tint: #fbecea;
+  --urgent-deep: #7a2d23;
+  --good-tint: #eaf1e9;
+  --good-deep: #3f5a3b; /* sage for text: 7.0:1 on cream; --good itself is 3.1:1, for lines and fills only */
+  --monitor-tint: #eceff5;
+  --monitor-deep: #3e4c63;
+  --plan-soon-tint: #fbf2de;
+  --plan-soon-deep: #6b5a2e;
+  --brass-tint: #f7f0e3;
+  --busy: #c9c5bd;
+  --progress: #c9a000; /* in progress on the calendar: yellow, for borders and fills only */
+  --progress-tint: #fdf1bf;
+  --busy-deep: #3d3a35;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 33, 61, 0.06), 0 4px 12px rgba(20, 33, 61, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--font-plex-sans), "IBM Plex Sans", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 60ch; /* about 80 characters a line in this typeface */
+  text-wrap: pretty; /* no single word left alone on a last line */
+}
+
+li {
+  text-wrap: pretty;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Keyboard focus must always be visible. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.narrow {
+  max-width: 34rem;
+}
+
+.site-header {
+  background: var(--ink);
+  color: var(--cream-wordmark);
+  padding: 0.85rem 0;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header a {
+  color: var(--cream-wordmark);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav a:hover {
+  background: rgba(244, 232, 211, 0.14);
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--stone);
+  font-size: 0.875rem;
+}
+
+main {
+  padding: 1.75rem 0 1rem;
+  min-height: 60vh;
+}
+
+/* ---------- logo ----------
+   The real house wordmark, as vector geometry. It inherits colour from its
+   container (navy on cream, Wordmark Cream on navy), so never set a fill. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-mark {
+  /* Brand minimum: below ~160px wide the descriptor becomes unreadable, which
+     is why the header carries the wordmark alone rather than a lockup. */
+  width: 104px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .logo-mark {
+    width: 88px;
+  }
+}
+
+/* C1-07: the header lockup. "Home Services" sits right of the wordmark in the
+   wordmark's colour, banded above and below by a brass rule; the town sits
+   under the wordmark. Brass stays an accent (two thin rules). */
+.logo {
+  gap: 0.9rem;
+}
+.logo-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo-place {
+  margin-top: 0.3rem;
+  font-size: 0.75rem; /* 12 px: the smallest readable size (critique 16/12/2026) */
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+.logo-tag {
+  border-top: 1.5px solid var(--brass);
+  border-bottom: 1.5px solid var(--brass);
+  padding: 0.3rem 0.1rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .logo { gap: 0.6rem; }
+  .logo-tag { font-size: 0.88rem; padding: 0.22rem 0.05rem; }
+  .logo-place { font-size: 0.75rem; }
+}
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* C3-09: exactly three across on a laptop, two on a tablet, one on a phone. */
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+.grid-3 > .card {
+  display: flex;
+  flex-direction: column;
+}
+.grid-3 > .card > :last-child {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* C3-06, C3-09: alerts lead the dashboard, the answer to "what do I need to do now?". */
+.alert-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-left-width: 1px;
+}
+.alert-card h2 { margin-bottom: 0.25rem; }
+.alert-approve, .alert-pay { border-color: var(--plan-soon); background: var(--plan-soon-tint); }
+
+.next-job-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+/* C3-09: the seven other cards, compact; the whole card is the link. */
+.compact-cards { gap: 0.75rem; }
+@media (max-width: 600px) {
+  .grid-3.compact-cards { grid-template-columns: repeat(2, 1fr); }
+}
+.card.compact-card {
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms ease-out;
+}
+.card.compact-card:hover { border-color: var(--ink); }
+.compact-card h2 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.compact-card h2::after { content: " →"; color: var(--brass); }
+.grid-3 > .card.compact-card > p { margin: 0; font-size: 0.88rem; overflow-wrap: anywhere; }
+.compact-figure { color: var(--ink); font-size: 1.05rem; }
+
+/* C3-03: Schedule work is the biggest button on the page, without being
+   taller than the heading block beside it (so nothing below moves). */
+.btn.btn-lg {
+  font-size: 1.125rem;
+  padding: 0.85rem 1.6rem;
+  min-height: 52px;
+}
+
+.stack > * + * {
+  margin-top: 1rem;
+}
+
+/* A heading inside a card gets more space above than below, so it reads with what follows. */
+.card.stack > * + h3 {
+  margin-top: 1.6rem;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.field > label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.field .hint {
+  font-size: 0.85rem;
+  color: var(--stone);
+  margin: 0 0 0.35rem;
+}
+
+input:not([type]),
+input[type="text"],
+input[type="url"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* A4: placeholders at 4.5:1 or better (stone on white is 6.3:1). */
+::placeholder {
+  color: var(--stone);
+  opacity: 1;
+}
+
+/* A12: tick boxes, radio buttons and range controls in Atlantic Ink, not browser blue. */
+:root {
+  accent-color: var(--ink);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--stone);
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+/* A9: inside a card a fieldset is a group under a rule, not a box in a box. */
+.card fieldset {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1rem 0 0;
+}
+
+legend {
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0 0.4rem;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.checkbox input {
+  width: 24px;
+  height: 24px;
+  margin-top: 0.15rem;
+  flex: none;
+}
+
+.checkbox label {
+  font-size: 0.92rem;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream-wordmark);
+}
+
+.btn-primary:hover {
+  background: #1d2f54;
+}
+
+.btn-primary:active {
+  background: #0f1a30;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background: rgba(20, 33, 61, 0.06);
+}
+
+.btn-danger {
+  background: var(--urgent);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: #86301f;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ---------- messages ---------- */
+
+.msg {
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid;
+  font-size: 0.95rem;
+}
+
+.msg-error {
+  background: var(--urgent-tint);
+  border-color: var(--urgent);
+  color: var(--urgent-deep);
+}
+
+.msg-ok {
+  background: var(--good-tint);
+  border-color: var(--good);
+  color: var(--good-deep);
+}
+
+.msg-info {
+  background: var(--monitor-tint);
+  border-color: var(--monitor);
+  color: var(--monitor-deep);
+}
+
+/* ---------- status pills: colour + word, never colour alone ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.pill-requested {
+  color: #7a5a14;
+  border-color: var(--plan-soon);
+  background: var(--plan-soon-tint);
+}
+
+.pill-confirmed {
+  color: var(--good-deep);
+  border-color: var(--good);
+  background: var(--good-tint);
+}
+
+.pill-free {
+  color: var(--ink-soft, #4a4a4a);
+  border-color: var(--border);
+  background: transparent;
+}
+
+.pill-cancelled {
+  color: var(--urgent-deep);
+  border-color: var(--urgent);
+  background: var(--urgent-tint);
+}
+
+.pill-progress,
+.pill-completed {
+  color: var(--monitor-deep);
+  border-color: var(--monitor);
+  background: var(--monitor-tint);
+}
+
+/* ---------- tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  min-height: 48px;
+}
+
+th {
+  color: var(--ink);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A6: a table wider than the screen shows a soft shadow on the side that
+   scrolls, so it is clear there is more to see. */
+.table-scroll {
+  overflow-x: auto;
+  /* The last layer carries the colour: without it a table inside a card dropped
+     the card's own background and the shadows showed as shading. */
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, rgba(22, 38, 70, 0.14), transparent) left / 0.6rem 100% no-repeat scroll,
+    linear-gradient(to left, rgba(22, 38, 70, 0.14), transparent) right / 0.6rem 100% no-repeat scroll,
+    var(--surface);
+}
+
+/* ---------- misc ---------- */
+
+.muted {
+  color: var(--stone);
+  font-size: 0.9rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--stone);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.5rem;
+  z-index: 10;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- product development threads ---------- */
+
+.thread-row {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.thread-row:hover {
+  border-color: var(--ink);
+}
+
+.thread-row h3 {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.thread-row-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pill-kind-feature {
+  color: var(--good-deep);
+  border-color: var(--good);
+  background: var(--good-tint);
+}
+.pill-kind-change {
+  color: var(--monitor-deep);
+  border-color: var(--monitor);
+  background: var(--monitor-tint);
+}
+.pill-kind-bug {
+  color: var(--urgent-deep);
+  border-color: var(--urgent);
+  background: var(--urgent-tint);
+}
+.pill-kind-question {
+  color: var(--plan-soon-deep);
+  border-color: var(--brass);
+  background: var(--brass-tint);
+}
+.pill-proposed {
+  color: var(--plan-soon-deep);
+  border-color: var(--brass);
+  background: var(--brass-tint);
+}
+.pill-who-admin {
+  color: var(--monitor-deep);
+  border-color: var(--monitor);
+  background: var(--monitor-tint);
+}
+.pill-who-dev {
+  color: var(--plan-soon-deep);
+  border-color: var(--brass);
+  background: var(--brass-tint);
+}
+.pill-who-system {
+  color: var(--stone);
+  border-color: var(--border);
+  background: #f3ece0;
+}
+
+.message-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Who is speaking must be legible at a glance, not only from the label. */
+.message-dev {
+  border-left: 4px solid var(--brass);
+}
+.message-admin {
+  border-left: 4px solid var(--monitor);
+}
+.message-system {
+  border-left: 4px solid var(--border);
+  background: #faf5ec;
+}
+.message-system .prose p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--stone);
+}
+.message-proposal {
+  border: 2px solid var(--brass);
+}
+
+/* ---------- rendered markdown ---------- */
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+.prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 1.2rem 0 0.5rem;
+}
+.prose h1 {
+  font-size: 1.3rem;
+}
+.prose h2 {
+  font-size: 1.15rem;
+}
+.prose h3 {
+  font-size: 1rem;
+}
+
+.prose p,
+.prose li {
+  max-width: 70ch;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+  margin: 0 0 1rem;
+}
+
+.prose li + li {
+  margin-top: 0.3rem;
+}
+
+.prose code {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  background: #f1e7d6;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.prose pre {
+  background: var(--ink);
+  color: var(--cream-wordmark);
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.prose pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--brass);
+  color: var(--stone);
+}
+
+.prose table {
+  margin-bottom: 1rem;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* ---------- attachments ---------- */
+
+.attachments {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.attachments figure {
+  margin: 0;
+}
+
+.attachments img,
+.attachments video {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.doc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  min-height: 4.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc-card:hover,
+.doc-card:focus-visible {
+  border-color: currentColor;
+}
+
+.doc-badge {
+  flex: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  background: #b42318;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.doc-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.attachments figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+}
+
+/* ---------- dropzone ---------- */
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  background: #fffdf8;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.dropzone.dragging {
+  border-color: var(--ink);
+  background: #f7efe1;
+}
+
+.progress {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--ink);
+  transition: width 200ms ease-out;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- header controls ----------
+   .btn-secondary is navy-on-transparent, which on the navy header rendered at
+   1.00:1 contrast — the Sign out button was invisible (reported 2026-10-04).
+   Anything inside the header needs the cream treatment: 12.6:1. */
+.site-header .btn,
+.site-header .btn-secondary {
+  color: var(--cream-wordmark);
+  border-color: rgba(242, 227, 200, 0.55);
+  background: transparent;
+}
+
+.site-header .btn:hover,
+.site-header .btn-secondary:hover {
+  background: rgba(242, 227, 200, 0.16);
+  border-color: var(--cream-wordmark);
+}
+
+.site-header :focus-visible {
+  outline: 3px solid var(--cream-wordmark);
+  outline-offset: 2px;
+}
+
+.site-header .wrap {
+  flex-wrap: wrap;
+}
+
+.whoami {
+  color: rgba(242, 227, 200, 0.72);
+  font-size: 0.82rem;
+  margin-right: 0.15rem;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+/* B-26: the role sits under the name. */
+.whoami-role {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(242, 227, 200, 0.95);
+}
+
+/* On a phone the logo keeps its own line and the nav wraps underneath,
+   rather than five items fighting over one row. */
+@media (max-width: 600px) {
+  .site-header .wrap {
+    gap: 0.5rem;
+  }
+  .site-header .logo {
+    flex: 1 0 100%;
+  }
+  .nav {
+    width: 100%;
+    gap: 0.25rem;
+  }
+  .nav a {
+    padding: 0.55rem 0.55rem;
+    font-size: 0.88rem;
+  }
+  .whoami {
+    flex: 1 0 100%;
+    margin: 0 0 0.1rem;
+  }
+}
+
+/* ---------- house media items ---------- */
+
+.media-item {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem;
+  background: var(--white);
+}
+
+.media-item img,
+.media-item video {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  /* Phone photos are tall; a fixed box keeps the grid even and stops a
+     portrait shot filling the screen. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+.media-item figcaption {
+  margin: 0.45rem 0;
+  font-size: 0.8rem;
+  word-break: break-word;
+}
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.media-actions .btn {
+  min-height: 38px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.move-form {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.move-form select {
+  min-height: 38px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.85rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Rate tables (C4-05, C6-02). A definition list, because it is pairs of
+   label and price — not a grid of unrelated cells. Stacks under 420px so it
+   reflows at 320px without horizontal scrolling. */
+.ratelist {
+  margin: 0 0 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.ratelist > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ratelist dt {
+  font-weight: 400;
+  color: var(--text);
+  min-width: 0;
+}
+
+.ratelist dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 420px) {
+  .ratelist > div {
+    flex-direction: column;
+  }
+  .ratelist dd {
+    text-align: left;
+  }
+}
+
+/* ---------- back link ---------- */
+
+/* Used on pages people reach mid-task (the privacy notice). Renders as a
+   button when there is browser history and as a link when there is not, so
+   both shapes have to look identical. */
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* A11: WCAG 2.5.8 target size */
+  align-self: flex-start;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.backlink:hover {
+  color: var(--brass);
+}
+
+.hint-inline {
+  color: var(--stone);
+  font-size: 0.85rem;
+}
+
+/* ---------- read-only field readout ---------- */
+
+/* Used where a value is being read rather than edited — the admin's view of
+   a client's house profile. Labels keep the same words as the form's. */
+.readout {
+  margin: 0;
+}
+
+.readout > div + div {
+  margin-top: 0.9rem;
+}
+
+.readout dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--stone);
+  margin-bottom: 0.2rem;
+}
+
+.readout dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+}
+
+.readout-grid > div + div {
+  margin-top: 0;
+}
+
+/* Keeps the client's own line breaks: they typed prose, not a paragraph. */
+.prose-value {
+  display: block;
+  white-space: pre-wrap;
+  max-width: 65ch;
+}
+
+/* ---------- list pages ---------- */
+
+/* A heading with its "browse all" action on the same line. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-head.center {
+  align-items: center;
+}
+
+.section-head h2 {
+  margin-bottom: 0;
+}
+
+/* Search and filter controls above a table. */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+/* The cell that opens the row's record. Bigger than body text on purpose:
+   it is the thing you are aiming at in a long table. */
+.row-link {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.row-link:hover {
+  color: var(--brass);
+}
+
+/* ---------- admin sub-navigation ---------- */
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: -0.5rem 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.subnav a {
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.subnav a:hover {
+  background: rgba(20, 33, 61, 0.06);
+}
+
+/* ---------- key/value lists and small tables ---------- */
+
+.kv {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.kv dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kv dd {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .kv {
+    grid-template-columns: 1fr;
+  }
+  .kv dd {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.inline-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.inline-fields .field {
+  margin-bottom: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- job media ---------- */
+
+.media-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.media-tile {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.media-tile img,
+.media-tile video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+.media-tile figcaption {
+  padding: 0.4rem 0.5rem;
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- step progress (C15-C17) ---------- */
+
+.steps {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.steps li {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--stone);
+}
+
+.steps li[aria-current="step"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li.done {
+  color: var(--good-deep);
+  border-color: var(--good);
+}
+
+.choice-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  margin-bottom: 1rem;
+}
+
+.choice-grid .checkbox {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  margin: 0;
+  background: var(--white);
+  min-height: 44px;
+  align-items: center;
+}
+
+/* ---------- calendar (A5) ---------- */
+
+.cal-week {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  /* A5-01: on a phone the week reads as a list of days. */
+  .cal-week {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cal-day {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cal-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem;
+  min-width: 0;
+}
+
+.cal-today {
+  border-color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--brass);
+}
+
+.cal-head {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.cal-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--stone);
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.cal-ev {
+  display: block;
+  padding: 0.45rem 0.5rem;
+  margin-bottom: 0.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.cal-ev:hover {
+  background: rgba(20, 33, 61, 0.05);
+}
+
+.cal-tentative {
+  border-style: dashed;
+  border-color: var(--plan-soon);
+}
+
+.cal-emergency {
+  border-color: var(--urgent);
+}
+
+/* ---------- dashboard tiles (A1-01) ---------- */
+
+.tiles {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.tile:hover {
+  border-color: var(--ink);
+}
+
+.tile-n {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tile-label {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.tile-urgent {
+  border-color: var(--urgent);
+  color: var(--urgent);
+}
+
+@media (max-width: 600px) {
+  .hide-phone {
+    display: none;
+  }
+}
+
+/* Cold review 2026-10-08: a status pill in a narrow table cell was clipped
+   ("NEEDS YOUR APP") at 390px. Let pills inside tables wrap instead. */
+.table-scroll .pill {
+  white-space: normal;
+}
+
+/* The native file input has a wide intrinsic size and pushed /house 8px
+   past the viewport at 390px. */
+input[type="file"] {
+  max-width: 100%;
+}
+
+/* ---------- proposal line items: stacked fields, not a table ----------
+   At 390px the five-column table squeezed the selects to 20px. Each line is
+   its own small grid instead, which reflows to one column on a phone. */
+.line-row {
+  display: grid;
+  gap: 0.5rem 0.75rem;
+  grid-template-columns: minmax(10rem, 1.2fr) minmax(10rem, 2fr) minmax(5rem, 0.6fr) minmax(7rem, 0.8fr);
+  align-items: end;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.line-row .field {
+  margin-bottom: 0;
+}
+
+.line-row label {
+  font-size: 0.8rem;
+}
+
+.line-row .line-basis {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+input:disabled {
+  background: var(--cream);
+  color: var(--stone);
+}
+.linklike {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* A2-16: the running total, just above the send buttons. */
+.proposal-total {
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.proposal-total div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15rem 0;
+}
+.proposal-total-sum {
+  border-top: 1px solid var(--border);
+  margin-top: 0.35rem;
+  padding-top: 0.45rem !important;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .line-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .line-row .line-desc,
+  .line-row .line-type {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Password field with a Show/Hide button (components/PasswordInput.tsx). */
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 4.75rem;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  min-height: 36px;
+  padding: 0 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.password-toggle:hover {
+  border-color: var(--stone);
+}
+.password-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* C10-06, A4-12: document list. */
+.doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.doc-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+}
+.doc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.doc-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.doc-caption {
+  margin: 0.35rem 0 0;
+}
+.doc-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+}
+.doc-actions summary,
+.doc-item details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+  min-height: 44px; /* A11, X-21 */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  list-style: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+.doc-actions summary::-webkit-details-marker,
+.doc-item details summary::-webkit-details-marker { display: none; }
+/* X-21: the same navy arrow as the folding cards. */
+.doc-actions summary::after,
+.doc-item details summary::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 180ms ease-out;
+}
+.doc-actions[open] > summary::after,
+.doc-item details[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.tabs a {
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  color: inherit;
+}
+.tabs a[aria-current="page"] {
+  border-bottom-color: currentColor;
+  font-weight: 600;
+}
+
+/* C14-12: the printable job report. */
+.report-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+}
+.report-facts dt {
+  font-weight: 600;
+}
+.report-facts dd {
+  margin: 0;
+}
+.report-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.report-photos figure {
+  margin: 0;
+  break-inside: avoid;
+}
+.report-photos img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--white);
+  }
+  .report section {
+    break-inside: avoid-page;
+  }
+  .report-photos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* C22-04: a service's details page. */
+.lead {
+  font-size: 1.1rem;
+  max-width: 42em;
+}
+.service-details table td,
+.service-details table th {
+  vertical-align: top;
+}
+
+/* Proposal send buttons share the row equally; full width each on a phone. */
+.proposal-actions .btn {
+  flex: 1 1 16rem;
+  justify-content: center;
+  text-align: center;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+/* X-16: photo and video viewer */
+.media-tile img, .media-tile video, .media-item img, .media-item video { cursor: zoom-in; }
+.media-tile:has(video), .media-item:has(video) { position: relative; }
+.media-tile:has(video)::after, .media-item:has(video)::after {
+  content: "▶"; position: absolute; left: 0.5rem; top: 0.5rem; pointer-events: none;
+  background: rgba(19, 32, 61, 0.75); color: var(--white); border-radius: 999px;
+  width: 2rem; height: 2rem; display: grid; place-items: center; font-size: 0.8rem;
+}
+.viewer {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(10, 16, 30, 0.88);
+  display: grid; place-items: center; padding: 3.5rem 3.5rem 2rem;
+}
+.viewer-body { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; max-width: 100%; max-height: 100%; }
+.viewer-body img, .viewer-body video {
+  max-width: min(92vw, 1400px); max-height: calc(100vh - 8rem); object-fit: contain; border-radius: 6px; background: #000;
+}
+.viewer-body figcaption { color: #f3e9d7; font-size: 0.9rem; text-align: center; }
+.viewer-count { opacity: 0.75; }
+.viewer-close, .viewer-nav {
+  position: absolute; border: 0; cursor: pointer; color: var(--white); background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px; width: 2.75rem; height: 2.75rem; font-size: 1.4rem; line-height: 1;
+}
+.viewer-close { top: 0.75rem; right: 0.75rem; font-size: 1.1rem; }
+.viewer-nav { top: 50%; transform: translateY(-50%); font-size: 2rem; }
+.viewer-prev { left: 0.75rem; }
+.viewer-next { right: 0.75rem; }
+.viewer-close:hover, .viewer-nav:hover { background: rgba(255, 255, 255, 0.28); }
+@media (max-width: 640px) {
+  .viewer { padding: 3.25rem 0.5rem 1rem; }
+  .viewer-nav { display: none; }
+  .viewer-body img, .viewer-body video { max-width: 100vw; }
+}
+.upload-buttons { flex-wrap: wrap; gap: 0.5rem; }
+.upload-buttons .btn { cursor: pointer; }
+.upload-buttons .is-disabled { opacity: 0.5; pointer-events: none; }
+
+/* A1-07: technician Today */
+.today-job { color: inherit; text-decoration: none; gap: 0.4rem; }
+.today-job:hover { border-color: var(--ink); }
+.task-mini, .plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+
+/* A4-15: "See as client" — a read-only frame around the client's own pages. */
+.preview-frame { border: 2px dashed var(--border); border-radius: 10px; padding: 1rem; margin: 0; min-width: 0; }
+.preview-frame a:not([data-preview-ok]) { pointer-events: none; }
+.preview-frame .btn, .preview-frame button { opacity: 0.6; }
+
+/* A6-16, A6-18: the on-site page */
+[id^="task-"], #tasks, #complete { scroll-margin-top: 1rem; }
+.task-capture { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.job-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.job-head h1 { margin: 0; }
+.timer-box { text-align: right; display: flex; align-items: center; gap: 0.75rem; }
+.timer-box .timer { font-size: 1.6rem; line-height: 1; }
+.collapse-card > summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+.collapse-card[open] > summary { margin-bottom: 0.75rem; }
+
+/* C14-02, C14-16, C14-17: client job page */
+.next-step { border-color: var(--plan-soon); }
+.request-changes { margin-top: 0.75rem; }
+.request-changes > summary { list-style: none; display: inline-block; }
+.request-changes > summary::-webkit-details-marker { display: none; }
+.request-changes[open] > summary { margin-bottom: 0.75rem; }
+.invoice-box { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-color: var(--plan-soon); }
+.invoice-box h2 { margin: 0; }
+.invoice-total { font-size: 2.2rem; line-height: 1.1; }
+.invoice-pay { text-align: right; max-width: 20rem; }
+.invoice-pay .muted { font-size: 0.85rem; margin: 0.4rem 0 0; }
+.btn-large { font-size: 1.15rem; padding: 0.8rem 2rem; }
+.invoice-paid { background: #e7f4ea; border-color: #2e7d4a; }
+.invoice-paid h2 { color: #1e5e36; }
+
+/* C17-02, A5-01: week grid */
+.wgrid { margin: 0.5rem 0; }
+.wgrid-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.wgrid-nav .btn { min-width: 2.75rem; font-size: 1.2rem; padding: 0.3rem 0.8rem; }
+.wgrid-body { display: grid; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.wgrid-head { font-size: 0.8rem; font-weight: 600; text-align: center; padding: 0.4rem 0.2rem; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); }
+.wgrid-head:first-child { border-left: 0; }
+.wgrid-times { position: relative; }
+.wgrid-times span { position: absolute; right: 0.3rem; transform: translateY(-0.45rem); font-size: 0.7rem; color: var(--stone); font-family: var(--font-plex-mono), monospace; }
+.wgrid-times span:first-child { transform: none; }
+.wgrid-day { position: relative; background: #e6e3de; border-left: 1px solid var(--border); }
+.wgrid-line { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(20, 33, 61, 0.08); }
+.wgrid-area { position: absolute; left: 2px; right: 2px; border-radius: 4px; overflow: hidden; font-size: 0.72rem; line-height: 1.2; padding: 2px 4px; display: flex; flex-direction: column; text-decoration: none; }
+.wgrid-free { background: rgba(70, 130, 220, 0.22); color: var(--ink); border: 1px solid rgba(70, 130, 220, 0.35); }
+.wgrid-pick { cursor: pointer; justify-content: center; align-items: center; }
+.wgrid-pick:hover { background: rgba(70, 130, 220, 0.38); }
+.wgrid-pick:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+.wgrid-on { background: var(--ink); color: var(--white); font-weight: 600; }
+.wgrid-busy { background: var(--busy) repeating-linear-gradient(135deg, rgba(61, 58, 53, 0.32) 0 2px, transparent 2px 8px); color: var(--busy-deep); border: 1px solid #8f8a80; }
+.wgrid-unavail { background: #e6e3de; border: 1px solid var(--border); }
+.wgrid-job { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); /* A10: full border, no side stripe */ box-shadow: var(--shadow); z-index: 1; }
+.wgrid-job:hover { z-index: 2; }
+.wgrid-job strong, .wgrid-busy strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wgrid-job span, .wgrid-busy span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+.wgrid-job.st-requested { border-color: var(--plan-soon); }
+.wgrid-job.st-proposed { border-color: var(--brass); background: #fbf3e4; }
+.wgrid-job.st-confirmed { border-color: var(--ink); }
+.wgrid-job.st-progress { border-color: var(--progress); background: var(--progress-tint); }
+.wgrid-job.st-review { border-color: var(--monitor); }
+.wgrid-job.st-done { border-color: var(--good); background: var(--good-tint); }
+.wgrid-job.cal-tentative { border-style: dashed; }
+.wgrid-pick.wgrid-on, .wgrid-pick.wgrid-on:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.wgrid-note { display: block; font-weight: 400; font-size: 0.68rem; color: var(--busy-deep); background: var(--busy); border-radius: 3px; margin-top: 2px; padding: 1px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wgrid-compact { flex-direction: row; align-items: center; gap: 0.35rem; padding-top: 0; padding-bottom: 0; }
+
+/* C4-03: core principle cards — brass rule on top, the promise in larger type. */
+.card.principle {
+  border-top: 3px solid var(--brass);
+}
+.card.principle h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+.principle-lead {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+/* C4-06: membership benefits list, brass markers. */
+.benefits { list-style: none; padding: 0; margin: 0 0 0.9rem; display: grid; gap: 0.45rem; }
+.benefits li { position: relative; padding-left: 1.1rem; }
+.benefits li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; background: var(--brass); border-radius: 1px; }
+
+/* C1-06: Instagram link in the footer. */
+.footer-insta { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 24px; }
+.footer-insta svg { flex: none; }
+
+/* C4-02: example work in two columns on wider screens. */
+@media (min-width: 600px) { .benefits-cols { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+
+/* A3-10: a button-styled <summary> opens a confirm step. */
+summary.btn { list-style: none; cursor: pointer; display: inline-flex; }
+summary.btn::-webkit-details-marker { display: none; }
+
+/* ScheduleWork's form sits inline beside other buttons. */
+.inline-form { display: inline-flex; margin: 0; }
+
+/* J-03: the job reference inside a heading, slightly smaller than the words. */
+h1 .job-ref, h2 .job-ref { font-size: 0.85em; font-weight: 500; letter-spacing: -0.01em; }
+.line-icon { flex: none; }
+
+/* F16: a plain numbered list keeps its numbers (the CSS reset removes them). */
+ol:not([class]) {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* A quiet, text-style button for "Back" and similar ways out. */
+.btn-link {
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* F12: on a phone the two plan choices stack full width, the paid one first. */
+@media (max-width: 600px) {
+  .choice-row { flex-direction: column; align-items: stretch; }
+  .choice-row .btn { width: 100%; }
+}
+
+/* F5, A3: on a phone, signed-in pages show the logo and one Menu button instead of
+   two or three rows of links; the office's admin bar joins that menu. */
+.nav-menu { display: none; }
+
+/* Signed in, on wider screens: who is signed in, Switch and Sign out in a small
+   bar at the top right, with the page links in one row beneath it. */
+.header-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin-left: auto;
+  min-width: 0;
+}
+.account-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.account-bar .whoami { text-align: right; margin-right: 0.35rem; }
+.account-bar .btn { min-height: 36px; padding: 0.3rem 0.85rem; font-size: 0.85rem; }
+.header-side .nav { justify-content: flex-end; gap: 0.1rem; }
+.header-side .nav a { padding: 0.5rem 0.6rem; }
+
+/* Below about 900 px the links no longer fit in one row, so signed-in pages use the Menu. */
+@media (max-width: 900px) {
+  .site-header.signed-in .header-side { display: none; }
+  .site-header.signed-in .logo { flex: 0 1 auto; }
+  .site-header.signed-in .wrap { flex-wrap: wrap; align-items: center; }
+  .nav-menu { display: block; margin-left: auto; }
+  .site-header.signed-in { position: relative; }
+  .nav-menu > summary { width: max-content; }
+  /* The open menu drops below the header bar, so the button stays beside the logo. */
+  .nav-stack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    background: var(--ink);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1.25rem;
+    box-shadow: 0 12px 24px rgba(20, 33, 61, 0.25);
+  }
+  .nav-stack a { font-size: 1rem; padding: 0.6rem 0.25rem; border-bottom: 1px solid rgba(242, 227, 200, 0.14); border-radius: 0; }
+  .nav-stack .whoami { padding: 0.25rem 0 0.5rem; }
+  .nav-stack form { margin-top: 0.6rem; }
+  .nav-stack form .btn { width: 100%; }
+}
+
+/* X-21: folding cards. The whole heading row is the tap target; a navy
+   chevron points down when closed and up when open. */
+:target { scroll-margin-top: 1rem; }
+.fold > summary,
+.collapse-card > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+}
+.fold > summary::-webkit-details-marker,
+.collapse-card > summary::-webkit-details-marker { display: none; }
+.fold > summary > h2,
+.fold > summary > h3 { margin: 0; }
+.fold-count { color: var(--stone); font-weight: 500; }
+.fold-arrow,
+.collapse-card > summary::after {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 180ms ease-out;
+}
+.collapse-card > summary::after { content: ""; }
+.fold[open] > summary .fold-arrow,
+.collapse-card[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.fold[open] > summary { margin-bottom: 0.75rem; }
+.fold > summary:hover .fold-arrow { border-color: var(--brass); }
+/* X-21: a task folds under its own heading; status and file count stay visible when closed. */
+.task-fold > summary > h3 { flex: 1; min-width: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.task-fold-meta { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.task-fold-meta .fold-count { font-size: 0.85rem; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-arrow, .collapse-card > summary::after { transition: none; }
+}
+
+/* A9: a card inside a card becomes a plain section under a rule. */
+.card .card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1rem 0 0;
+}
+
+/* Long reading pages (Terms, Privacy): a heading sits closer to the text it
+   introduces than to the section above it. */
+.narrow.stack > h2:not(:first-child) { margin-top: 1.25rem; }
+
+/* C3-07: the Solvo Plus price, large, at the top of Why join. */
+.plan-price { margin: 0.25rem 0 0.75rem; }
+.plan-price strong { font-size: 1.6rem; color: var(--ink); letter-spacing: -0.01em; }
+
+/* Calendar key: the same swatches the week grid draws. */
+.cal-key { list-style: none; margin: 0.25rem 0 0.75rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.85rem; }
+.cal-key li { display: flex; align-items: center; gap: 0.45rem; }
+.cal-key-short { display: none; }
+@media (max-width: 640px) {
+  .cal-key { gap: 0.35rem 0.9rem; }
+  .cal-key-wide, .cal-key-long { display: none !important; }
+  .cal-key-short { display: inline; }
+}
+.cal-key-swatch { display: inline-block; flex: none; width: 2rem; height: 1.1rem; border-radius: 4px; box-shadow: none; }
+
+/* A2-22, A2-23: visit rows on the proposal and on "Propose more visits". */
+.visit-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.visit-row .field { margin: 0; }
+.visit-label { min-width: 4.5rem; padding-bottom: 0.6rem; color: var(--ink); }
+.visit-list { list-style: none; padding: 0; margin: 0.25rem 0 0.75rem; }
+.visit-list li { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+.visit-list li:last-child { border-bottom: 0; }
+
+/* A1-02, A1-03: Overview schedule and action list. */
+.action-list, .schedule { list-style: none; margin: 0; padding: 0; }
+.action-list li, .schedule li {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline;
+  padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+}
+.action-list li:first-child, .schedule li:first-child { padding-top: 0; }
+.action-list li:last-child, .schedule li:last-child { border-bottom: 0; padding-bottom: 0; }
+.action-what { font-weight: 600; flex: 1 1 18rem; }
+.action-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; font-size: 0.9rem; }
+.schedule-time { flex: 0 0 7.5rem; font-weight: 600; }
+.schedule-body { flex: 1 1 16rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; }
+.schedule-who { flex-basis: 100%; }
+.schedule-where { flex-basis: 100%; font-size: 0.92rem; }
+.schedule-blocked .schedule-time, .schedule-blocked .schedule-body { color: var(--stone); }
+@media (max-width: 640px) {
+  .schedule-time { flex-basis: 100%; }
+}
+
+/* A2-24: moving a visit, on the office job page. */
+.visit-move { flex-basis: 100%; font-size: 0.92rem; }
+.visit-move-form { flex-basis: 100%; }
+.visit-move-form > summary { list-style: none; display: inline-flex; }
+.visit-move-form > summary::-webkit-details-marker { display: none; }
+.btn-small { padding: 0.3rem 0.7rem; font-size: 0.88rem; min-height: 0; }
+
+/* ---------- landing page (C1-03, C1-04, C1-08; spec 0.44) ---------- */
+.landing .nb { white-space: nowrap; }
+.lp-hero { padding: 0.75rem 0 0; }
+.lp-hero h1 { font-size: 2.6rem; letter-spacing: -0.03em; line-height: 1.05; max-width: 14ch; }
+.lp-hero-row { display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
+.lp-lede { font-size: 1.1rem; max-width: 46ch; color: var(--ink); }
+.lp-caption { font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; line-height: 1.4; color: var(--stone); margin-top: 0.5rem; }
+.lp-strip { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: var(--brass) transparent; }
+.lp-strip figure { margin: 0; flex: 0 0 82%; scroll-snap-align: start; }
+.lp-strip img, .lp-who-photos img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 10px; }
+.lp-strip img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+.lp-section { padding: 3rem 0; }
+.lp-section h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.lp-what { display: grid; gap: 1.5rem; }
+.lp-cols { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
+.lp-cols li { padding: 0.6rem 0; border-top: 1px solid var(--border); break-inside: avoid; color: var(--ink); }
+.lp-what-note { margin-top: 1rem; }
+.lp-who { display: grid; gap: 2rem; }
+.lp-who-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.lp-who-photos figure { margin: 0; }
+.lp-who-photos img { aspect-ratio: 1 / 1; object-position: 50% 25%; }
+.lp-who-text .lp-lede { margin-bottom: 1rem; }
+.lp-who-text p { margin-bottom: 0.9rem; max-width: 52ch; }
+.lp-price { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+.lp-rates { display: grid; border-top: 1px solid var(--brass); }
+.lp-rate { padding: 1rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; }
+.lp-rate p { margin: 0; }
+.lp-rl { font-weight: 600; color: var(--ink); }
+.lp-rv { font-size: 1.6rem; line-height: 1; grid-row: span 2; align-self: center; color: var(--ink); }
+.lp-rv small { font-size: 0.9rem; color: var(--stone); }
+.lp-rp { color: var(--stone); font-size: 0.9rem; }
+.lp-plus { margin-top: 2rem; border: 1.5px solid var(--ink); border-radius: 10px; padding: 1.5rem; display: grid; gap: 1.25rem; }
+.lp-plus h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.lp-plus p { margin: 0; }
+.lp-fine { margin-top: 1rem; font-size: 0.9rem; }
+.lp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.lp-steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.25rem 1rem; align-content: start; }
+.lp-k { font-size: 1.1rem; line-height: 1.4; color: var(--ink); }
+.lp-steps h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.lp-steps p { margin: 0; }
+.lp-area { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); max-width: 70ch; }
+.lp-sticky { display: none; }
+@media (max-width: 760px) {
+  .lp-sticky { display: block; position: sticky; bottom: 0; z-index: 5; margin: 0 -1rem; padding: 0.75rem 1rem; background: var(--cream); border-top: 1px solid var(--border); }
+  .lp-sticky .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 899px) { .lp-who-text { order: -1; } }
+@media (min-width: 900px) {
+  .lp-hero { padding-top: 3rem; }
+  .lp-hero h1 { font-size: 5.2rem; max-width: none; }
+  .lp-hero-row { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; margin: 2rem 0 3rem; }
+  .lp-lede { max-width: 60ch; }
+  .lp-strip { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  .lp-strip figure { flex: auto; }
+  .lp-strip img { aspect-ratio: 4 / 5; }
+  .lp-section { padding: 4.5rem 0; }
+  .lp-section h2 { font-size: 2rem; }
+  .lp-what { grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .lp-cols { columns: 3; }
+  .lp-who { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+  .lp-rates { grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+  .lp-rate { grid-template-columns: 1fr; border-bottom: 0; }
+  .lp-rv { grid-row: auto; font-size: 2.4rem; margin: 0.5rem 0; }
+  .lp-plus { grid-template-columns: 1fr auto; align-items: center; gap: 3rem; }
+  .lp-steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .lp-steps li { grid-template-columns: 1fr; }
+}
+.lp-hero-area { margin: -1rem 0 2rem; font-size: 0.95rem; }
+@media (min-width: 900px) { .lp-hero-area { margin: -1.5rem 0 3rem; } }
+.lp-sticky { transition: transform 0.2s ease-out, opacity 0.2s ease-out; }
+.lp-sticky.is-hidden { transform: translateY(100%); opacity: 0; visibility: hidden; pointer-events: none; }
+/* Hidden, it takes no room, so the end of the page has no empty band. */
+@media (max-width: 760px) { .lp-sticky.is-hidden { height: 0; padding-top: 0; padding-bottom: 0; border-top: 0; overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) { .lp-sticky { transition: none; } }
+.lp-who + .lp-what { padding-top: 0.5rem; }
+
+/* C1-02 (0.46): signed-out visitors on phones also get one Menu button. */
+@media (max-width: 900px) {
+  .site-header:not(.signed-in) .wrap > .nav-wide { display: none; }
+  .site-header:not(.signed-in) { position: relative; }
+  .site-header:not(.signed-in) .wrap { flex-wrap: nowrap; align-items: center; }
+  .site-header:not(.signed-in) .logo { flex: 0 1 auto; min-width: 0; }
+  .site-header:not(.signed-in) .nav-menu { flex: none; }
+}
+
+/* Footer: each contact stays on one line; on phones the links are full tap height. */
+.site-footer a { white-space: nowrap; }
+.footer-insta { vertical-align: middle; }
+@media (max-width: 760px) {
+  .site-footer p:last-child { line-height: 2.75; }
+  .site-footer a { padding: 13px 0; }
+  .footer-insta { display: inline; }
+  .footer-insta svg { vertical-align: -2px; margin-right: 0.3rem; }
+}
+
+/* Landing (0.46): the free-account line, Solvo Plus benefits in ink, the urgent line, the closing block. */
+.lp-cta-col { display: grid; gap: 0.6rem; }
+.lp-cta-note { margin: 0; font-size: 0.9rem; max-width: 40ch; }
+.lp-plus-benefits { color: var(--ink); margin-bottom: 0.35rem !important; }
+.lp-plus-term { font-size: 0.9rem; }
+.lp-urgent { margin-top: 1rem; color: var(--ink); }
+.lp-urgent p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.lp-close { text-align: left; border-top: 1px solid var(--border); }
+.lp-close .btn-row { margin-top: 0.5rem; }
+.lp-how { padding-bottom: 1.5rem; }
+
+/* Dashboard (0.47): one Your house card with its two pages; Solvo Plus as a quiet line for free accounts. */
+.house-card { display: grid; gap: 0.9rem; }
+.house-card-head { color: inherit; text-decoration: none; display: block; }
+.house-card-head h2 { margin-bottom: 0.2rem; }
+.house-card-head:hover h2 { text-decoration: underline; }
+.house-card-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.house-card-links a { display: grid; gap: 0.15rem; min-height: 44px; text-decoration: none; color: var(--ink); }
+.house-card-links a:hover strong { text-decoration: underline; }
+.house-card-links .muted { font-size: 0.9rem; }
+@media (max-width: 600px) { .house-card-links { grid-template-columns: 1fr; } }
+.plus-teaser { background: transparent; box-shadow: none; border: 1px solid var(--border); }
+.plus-teaser h2 { font-size: 1.1rem; }
+.urgent-email .btn-small { margin-left: 0.4rem; min-height: 36px; vertical-align: middle; }
+
+/* Landing (0.47): the hero promise as a list, the free-account section, Solvo Plus as one line. */
+.lp-lede-wrap .lp-lede { margin-bottom: 0.6rem; }
+.lp-promise { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.lp-promise li { position: relative; padding-left: 1.4rem; color: var(--ink); font-size: 1.05rem; }
+.lp-promise li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; background: var(--brass); border-radius: 1px; }
+.lp-account { display: grid; gap: 1.25rem; }
+.lp-account > div > .muted { margin: 0; }
+.lp-account-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; }
+.lp-account-list li { display: grid; gap: 0.2rem; padding: 0.9rem 0; border-top: 1px solid var(--border); }
+.lp-account-list li:last-child { border-bottom: 1px solid var(--border); }
+.lp-account-list strong { color: var(--ink); font-size: 1.05rem; }
+.lp-account-list span { color: var(--stone); }
+.lp-account + .lp-how { padding-top: 0; }
+.lp-plus-line { margin-top: 1.25rem; color: var(--ink); max-width: 70ch; }
+@media (min-width: 900px) {
+  .lp-account { grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .lp-account-list { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .lp-account-list li:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+}
+
+/* Critique F2 (16 Dec): links inside running text are underlined, so they
+   don't read as plain text. Buttons keep their own style. */
+.landing p a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* F8: the WhatsApp and phone links under the hero buttons get a 44 px tap area. */
+.lp-cta-note a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+/* C1-03 (critique F1): Steve's portrait on the right of the hero. Phones: beside
+   the greeting, the list and buttons full width below. Computers: a tall
+   portrait beside the whole hero. */
+.lp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(32%, 172px);
+  grid-template-areas: "title title" "lede photo" "list list" "cta cta" "area area";
+  column-gap: 1rem;
+  align-items: center;
+}
+.lp-h-title { grid-area: title; }
+.lp-portrait {
+  grid-area: photo; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: cover; object-position: 50% 0; border-radius: 50%; background: var(--ink);
+}
+.lp-h-lede { grid-area: lede; margin: 0; }
+.lp-h-list { grid-area: list; margin: 1.25rem 0 0; }
+.lp-h-cta { grid-area: cta; margin: 1.5rem 0 0; }
+.lp-hero .lp-hero-area { grid-area: area; margin: 1rem 0 2rem; }
+@media (min-width: 900px) {
+  .lp-hero {
+    grid-template-columns: minmax(0, 1fr) 316px;
+    grid-template-areas: "title photo" "lede photo" "list photo" "cta cta" "area area";
+    column-gap: 4rem; align-items: start;
+  }
+  .lp-hero h1 { font-size: 4.4rem; }
+  .lp-portrait { align-self: center; }
+  .lp-h-lede { margin-top: 1.5rem; }
+  .lp-h-cta { margin-top: 2rem; }
+  .lp-hero .lp-hero-area { margin: 1.25rem 0 3rem; }
+}
+/* Steve, 16 Dec: each hero choice with its explainer beneath it, stacked on phones and
+   side by side with a wide gap on computers. The free-account explainer is ink; the other
+   is a little lighter, and on computers both are the same size. */
+.lp-choices { display: grid; gap: 1.75rem; }
+.lp-choice { display: grid; gap: 0.6rem; justify-items: start; }
+.lp-choice p { margin: 0; max-width: 40ch; }
+.lp-choice-main { font-size: 1.05rem; color: var(--ink); }
+.lp-choice-alt { font-size: 0.95rem; color: var(--text); }
+.lp-choice-notes { margin-top: 1.25rem; }
+.lp-choice-notes p { margin: 0; }
+@media (min-width: 900px) {
+  .lp-choices { grid-template-columns: repeat(2, minmax(0, 24rem)); column-gap: 5rem; align-items: start; }
+  .lp-choice-alt { font-size: 1.05rem; }
+}
